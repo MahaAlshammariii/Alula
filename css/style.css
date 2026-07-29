@@ -1,0 +1,773 @@
+/* =========================================================================
+   ALULA TOURISM WEBSITE — STYLESHEET
+   Palette: warm sandy gold + clean white, classic/ancient Arabic-inspired feel
+   Fully responsive (mobile / tablet / desktop) with native RTL/LTR support
+   ========================================================================= */
+
+/* ---------- 1. DESIGN TOKENS ---------- */
+:root {
+  /* Sandy gold palette */
+  --sand-50:  #fdf9f2;
+  --sand-100: #f8ecd8;
+  --sand-200: #efdab3;
+  --sand-300: #e3c184;
+  --gold-400: #d3a24d;
+  --gold-500: #bd8635;
+  --gold-600: #9c6b26;
+  --terracotta: #b3592f;
+
+  --ink-900: #34241a;
+  --ink-700: #5a4530;
+  --ink-500: #8a765d;
+
+  --white: #ffffff;
+  --shadow: 0 20px 45px -20px rgba(80, 55, 20, 0.35);
+  --shadow-sm: 0 8px 20px -10px rgba(80, 55, 20, 0.3);
+
+  /* Typography */
+  --font-ar-display: "Aref Ruqaa", "Cormorant Garamond", serif; /* main headings only (hero) */
+  --font-ar-subheading: "Amiri", "Cormorant Garamond", serif; /* section/card subheadings */
+  --font-ar-body: "Tajawal", "Segoe UI", sans-serif;
+  --font-en-display: "Cormorant Garamond", "Aref Ruqaa", serif;
+
+  --radius-lg: 22px;
+  --radius-md: 14px;
+  --radius-sm: 8px;
+}
+
+/* ---------- 2. RESET & BASE ---------- */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+/* Keeps the fixed header from covering a section's heading when a nav link scrolls to it */
+#planner,
+#map,
+#activities {
+  scroll-margin-top: 96px;
+}
+
+body {
+  font-family: var(--font-ar-body);
+  background: var(--sand-50);
+  color: var(--ink-900);
+  line-height: 1.8;
+  font-size: 16px;
+  overflow-x: hidden;
+}
+
+/* English mode swaps in a serif/sans pairing more natural for Latin script */
+html[lang="en"] body { font-family: "Cormorant Garamond", Georgia, serif; }
+html[lang="en"] .hero-eyebrow,
+html[lang="en"] .section-eyebrow,
+html[lang="en"] .btn,
+html[lang="en"] .nav-links a,
+html[lang="en"] .type-btn,
+html[lang="en"] .lang-toggle,
+html[lang="en"] .brand-name,
+html[lang="en"] .modal-tag { font-family: "Cormorant Garamond", Georgia, serif; letter-spacing: 0.03em; }
+
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+ul { list-style: none; }
+
+.section-inner {
+  max-width: 1180px;
+  margin-inline: auto;
+  padding: 5.5rem 1.5rem;
+}
+
+.section-eyebrow {
+  color: var(--gold-600);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  font-size: 0.85rem;
+  margin-bottom: 0.6rem;
+}
+
+.section-title {
+  font-family: var(--font-ar-subheading);
+  font-size: clamp(1.9rem, 3.6vw, 2.7rem);
+  color: var(--ink-900);
+  margin-bottom: 1rem;
+}
+
+.section-lead {
+  max-width: 640px;
+  color: var(--ink-700);
+  font-size: 1.05rem;
+  margin-bottom: 3rem;
+}
+
+/* ---------- 3. BUTTONS ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.9rem 2rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 1rem;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--gold-400), var(--terracotta));
+  color: var(--white);
+  box-shadow: var(--shadow-sm);
+}
+.btn-primary:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+
+.btn-ghost {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--white);
+  border: 1.5px solid rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(4px);
+}
+.btn-ghost:hover { background: rgba(255, 255, 255, 0.25); transform: translateY(-3px); }
+
+/* =========================================================================
+   4. HEADER / NAVIGATION BAR
+   ========================================================================= */
+.site-header {
+  position: fixed;
+  inset-inline: 0;
+  top: 0;
+  z-index: 100;
+  background: rgba(253, 249, 242, 0.85);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(180, 140, 70, 0.18);
+}
+
+.navbar {
+  max-width: 1280px;
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 0.85rem 1.5rem;
+}
+
+.brand { display: flex; align-items: center; }
+.brand-logo {
+  height: 52px;
+  width: auto;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+.brand-name {
+  font-family: var(--font-ar-display);
+  font-size: 1.4rem;
+  color: var(--ink-900);
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+.brand-sub { font-family: "Cormorant Garamond", serif; font-size: 0.65rem; letter-spacing: 0.25em; color: var(--gold-600); }
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  font-weight: 500;
+}
+.nav-links a {
+  position: relative;
+  padding-block: 0.3rem;
+}
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  inset-inline: 0;
+  height: 2px;
+  background: var(--gold-500);
+  transform: scaleX(0);
+  transition: transform 0.25s ease;
+}
+.nav-links a:hover::after { transform: scaleX(1); }
+
+.lang-toggle {
+  border: 1.5px solid var(--gold-500);
+  color: var(--gold-600);
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.lang-toggle:hover { background: var(--gold-500); color: var(--white); }
+
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  padding: 6px;
+}
+.nav-toggle span {
+  width: 24px;
+  height: 2px;
+  background: var(--ink-900);
+  border-radius: 2px;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+.nav-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav-toggle.open span:nth-child(2) { opacity: 0; }
+.nav-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* =========================================================================
+   5. HERO SECTION
+   ========================================================================= */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  color: var(--white);
+}
+
+.hero-media {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(180deg, rgba(40, 26, 12, 0.15) 0%, rgba(35, 22, 10, 0.55) 65%, var(--sand-50) 100%),
+    url("../assets/images/hegra-tomb.jpg");
+  background-size: cover;
+  background-position: center 30%;
+  /* blends the photo seamlessly into the sandy page background below it */
+}
+
+.hero-veil {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 30% 20%, rgba(211, 162, 77, 0.25), transparent 60%);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 900px;
+  margin-inline: auto;
+  text-align: center;
+  padding: 8rem 1.5rem 6rem;
+}
+
+.hero-eyebrow {
+  letter-spacing: 0.3em;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--sand-200);
+  margin-bottom: 1.2rem;
+}
+
+.hero-title { margin-bottom: 1.4rem; }
+.hero-title-ar {
+  font-family: var(--font-ar-display);
+  font-size: clamp(3.5rem, 11vw, 7.5rem);
+  font-weight: 700;
+  text-shadow: 0 8px 40px rgba(0,0,0,0.35);
+  background: linear-gradient(180deg, #fff 10%, var(--sand-200) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-desc {
+  font-size: 1.15rem;
+  max-width: 620px;
+  margin-inline: auto;
+  color: var(--sand-100);
+  margin-bottom: 2.2rem;
+}
+
+.hero-actions { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+
+.hero-scroll {
+  position: absolute;
+  bottom: 1.6rem;
+  inset-inline: 0;
+  display: flex;
+  justify-content: center;
+  z-index: 2;
+}
+.hero-scroll span {
+  width: 26px; height: 42px;
+  border: 2px solid rgba(255,255,255,0.7);
+  border-radius: 20px;
+  position: relative;
+}
+.hero-scroll span::before {
+  content: "";
+  position: absolute;
+  top: 6px; left: 50%;
+  width: 4px; height: 8px;
+  background: #fff;
+  border-radius: 3px;
+  transform: translateX(-50%);
+  animation: scrollDot 1.8s infinite;
+}
+@keyframes scrollDot {
+  0% { opacity: 1; top: 6px; }
+  70% { opacity: 0; top: 20px; }
+  100% { opacity: 0; top: 6px; }
+}
+
+/* =========================================================================
+   6. ABOUT / STORY STRIP
+   ========================================================================= */
+.about { background: var(--sand-50); }
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.8rem;
+}
+.about-card {
+  background: var(--white);
+  border: 1px solid var(--sand-200);
+  border-radius: var(--radius-lg);
+  padding: 2.2rem 1.8rem;
+  text-align: center;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.about-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+.about-icon {
+  display: inline-flex;
+  width: 56px; height: 56px;
+  align-items: center; justify-content: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold-400), var(--terracotta));
+  color: var(--white);
+  font-size: 1.5rem;
+  margin-bottom: 1.1rem;
+}
+.about-card h3 {
+  font-family: var(--font-ar-subheading);
+  font-size: 1.3rem;
+  margin-bottom: 0.6rem;
+  color: var(--ink-900);
+}
+.about-card p { color: var(--ink-700); font-size: 0.96rem; }
+
+/* =========================================================================
+   7. TRIP PLANNER
+   ========================================================================= */
+.planner { background: linear-gradient(180deg, var(--sand-50), var(--sand-100)); }
+
+.planner-box {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  padding: 2.6rem clamp(1.2rem, 4vw, 3rem);
+}
+
+.planner-step { margin-bottom: 2.2rem; }
+.planner-step h3 {
+  font-family: var(--font-ar-subheading);
+  font-size: 1.15rem;
+  color: var(--ink-900);
+  margin-bottom: 1rem;
+  font-weight: 700;
+}
+
+.day-picker, .type-picker { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+
+.day-btn {
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  border: 1.5px solid var(--sand-300);
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--ink-700);
+  transition: all 0.2s ease;
+}
+.day-btn:hover { border-color: var(--gold-500); }
+.day-btn.active {
+  background: linear-gradient(135deg, var(--gold-400), var(--terracotta));
+  color: var(--white);
+  border-color: transparent;
+  box-shadow: var(--shadow-sm);
+}
+
+.type-btn {
+  padding: 0.65rem 1.3rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--sand-300);
+  color: var(--ink-700);
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+.type-btn:hover { border-color: var(--gold-500); }
+.type-btn.active {
+  background: var(--ink-900);
+  color: var(--sand-100);
+  border-color: var(--ink-900);
+}
+
+.btn-generate { width: 100%; justify-content: center; font-size: 1.05rem; padding: 1.05rem; }
+
+/* Generated itinerary */
+.itinerary { margin-top: 2.5rem; display: grid; gap: 1rem; }
+.itinerary:empty { margin-top: 0; }
+
+.itinerary-day {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1.2rem;
+  background: var(--sand-50);
+  border: 1px solid var(--sand-200);
+  border-radius: var(--radius-md);
+  padding: 1.3rem 1.5rem;
+  animation: fadeUp 0.5s ease both;
+}
+
+.itinerary-day .day-num {
+  width: 46px; height: 46px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold-400), var(--terracotta));
+  color: var(--white);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.itinerary-day h4 { font-family: var(--font-ar-subheading); font-size: 1.05rem; color: var(--ink-900); margin-bottom: 0.3rem; }
+.itinerary-day p { color: var(--ink-700); font-size: 0.94rem; }
+.itinerary-day .activity-line { color: var(--gold-600); font-weight: 500; font-size: 0.9rem; margin-top: 0.35rem; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* =========================================================================
+   8. INTERACTIVE MAP
+   ========================================================================= */
+.map-section { background: var(--sand-50); }
+
+.map-frame {
+  position: relative;
+  max-width: 820px;
+  margin-inline: auto;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  border: 6px solid var(--white);
+}
+
+.map-canvas {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 2; /* matches assets/images/alula-map.jpg exactly, so "contain" needs no letterboxing */
+  background-color: var(--sand-50);
+  background-image: url("../assets/images/alula-map.jpg");
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+  transform-origin: center center;
+  transition: transform 0.3s ease;
+}
+
+/* Zoom In / Zoom Out controls, floating over the map's corner */
+.map-zoom-controls {
+  position: absolute;
+  bottom: 1rem;
+  inset-inline-end: 1rem;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.map-zoom-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--ink-900);
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-sm);
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+.map-zoom-btn:hover:not(:disabled) {
+  background: var(--gold-500);
+  color: var(--white);
+  transform: translateY(-2px);
+}
+.map-zoom-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.map-pin {
+  position: absolute;
+  /* column-reverse makes the DOT (last visually, first in DOM) the bottom-most
+     flex item, so translate(-100%) anchors the dot's own tip to top/left —
+     not the label's — keeping the label as a floating annotation above it */
+  transform: translate(-50%, -100%);
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: 0.3rem;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.map-pin .pin-dot {
+  width: 46px; height: 46px;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(45deg);
+  background: linear-gradient(135deg, var(--gold-400), var(--terracotta));
+  box-shadow: 0 6px 16px rgba(80,45,15,0.4);
+  display: flex; align-items: center; justify-content: center;
+  border: 2px solid var(--white);
+  transition: transform 0.25s ease;
+}
+.map-pin .pin-icon { transform: rotate(-45deg); font-size: 1.25rem; }
+.map-pin:hover .pin-dot { transform: rotate(45deg) scale(1.12); }
+
+.map-pin .pin-label {
+  background: var(--white);
+  color: var(--ink-900);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  white-space: nowrap;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Modal / popup card */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(30, 20, 10, 0.55);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.2rem;
+  z-index: 200;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+.modal-backdrop.open { opacity: 1; visibility: visible; }
+
+.modal-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  max-width: 560px;
+  width: 100%;
+  max-height: 88vh;
+  overflow-y: auto;
+  position: relative;
+  transform: translateY(20px) scale(0.97);
+  transition: transform 0.3s ease;
+  box-shadow: var(--shadow);
+}
+.modal-backdrop.open .modal-card { transform: translateY(0) scale(1); }
+
+.modal-close {
+  position: absolute;
+  top: 1rem;
+  inset-inline-end: 1rem;
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.85);
+  font-size: 1.4rem;
+  line-height: 1;
+  display: flex; align-items: center; justify-content: center;
+  z-index: 3;
+}
+
+.modal-media {
+  height: 240px;
+  background-size: cover;
+  background-position: center;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+.modal-body { padding: 1.8rem 2rem 2.2rem; }
+.modal-tag {
+  display: inline-block;
+  background: var(--sand-100);
+  color: var(--gold-600);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  margin-bottom: 0.8rem;
+}
+.modal-body h3 { font-family: var(--font-ar-subheading); font-size: 1.6rem; margin-bottom: 0.8rem; color: var(--ink-900); }
+.modal-body p { color: var(--ink-700); }
+.modal-fact { margin-top: 1rem; font-size: 0.9rem; color: var(--gold-600); font-weight: 600; }
+
+/* =========================================================================
+   9. ACTIVITIES & EVENTS (cards = image + brief description only)
+   ========================================================================= */
+.activities { background: linear-gradient(180deg, var(--sand-100), var(--sand-50)); }
+
+.activities-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.6rem;
+}
+
+.activity-card {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--white);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.activity-card:hover { transform: translateY(-8px); box-shadow: var(--shadow); }
+
+.activity-image {
+  height: 190px;
+  background-size: cover;
+  background-position: center;
+}
+
+.activity-card h3 {
+  font-family: var(--font-ar-subheading);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--terracotta);
+  padding: 1.2rem 1.4rem 0;
+}
+
+.activity-card p {
+  padding: 0.4rem 1.4rem 1.6rem;
+  color: var(--ink-700);
+  font-size: 0.96rem;
+}
+
+/* =========================================================================
+   10. FOOTER
+   ========================================================================= */
+.site-footer {
+  background: var(--ink-900);
+  color: var(--sand-100);
+}
+.footer-inner {
+  /* equal 1fr flanks guarantee the middle (academy) column sits at the true
+     center of the row, regardless of how wide the brand/social columns are */
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 2.4rem;
+  padding-block: 3.5rem;
+}
+.footer-brand { justify-self: start; }
+.footer-social { justify-self: end; }
+.site-footer .brand-name { color: var(--white); }
+.site-footer .brand-sub { color: var(--gold-400); }
+.footer-brand p { margin-top: 0.8rem; color: var(--sand-200); max-width: 320px; font-size: 0.92rem; }
+
+/* Center block: SDAIA Academy logo, its caption, and the copyright line,
+   grouped together and centered as one unit */
+.footer-academy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  text-align: center;
+  justify-self: center;
+}
+.academy-logo {
+  height: 40px;
+  width: auto;
+  padding: 0.6rem 1rem;
+  background: var(--sand-50);
+  border-radius: var(--radius-sm);
+}
+.academy-caption {
+  color: var(--sand-200);
+  font-size: 0.82rem;
+  max-width: 260px;
+  line-height: 1.6;
+}
+
+.footer-social { display: flex; gap: 0.6rem; }
+.social-icon {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--sand-200);
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+.social-icon svg { width: 18px; height: 18px; }
+.social-icon:hover {
+  background: var(--gold-400);
+  color: var(--ink-900);
+  transform: translateY(-3px);
+}
+
+.footer-copy {
+  font-size: 0.8rem;
+  color: var(--sand-200);
+  margin-top: 0.2rem;
+}
+
+/* =========================================================================
+   11. RESPONSIVE BREAKPOINTS
+   ========================================================================= */
+
+/* Tablet */
+@media (max-width: 960px) {
+  .about-grid { grid-template-columns: 1fr; }
+  .activities-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Mobile */
+@media (max-width: 680px) {
+  .nav-toggle { display: flex; }
+
+  .nav-links {
+    position: absolute;
+    top: 100%;
+    inset-inline: 0;
+    background: var(--sand-50);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+    border-bottom: 1px solid var(--sand-200);
+  }
+  .nav-links.open { max-height: 320px; }
+  .nav-links li { border-top: 1px solid var(--sand-200); }
+  .nav-links a { display: block; padding: 1rem 1.5rem; }
+  .nav-links a::after { display: none; }
+
+  .section-inner { padding: 3.5rem 1.2rem; }
+  .hero-content { padding: 7rem 1.2rem 4.5rem; }
+
+  .activities-grid { grid-template-columns: 1fr; }
+
+  .planner-box { padding: 1.8rem 1.2rem; }
+
+  .footer-inner { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+  .footer-brand, .footer-social { justify-self: center; }
+  .footer-brand p { margin-inline: auto; }
+  .footer-social { justify-content: center; }
+
+  /* keep the 3:2 ratio (matches alula-map.jpg exactly) so "contain" never
+     letterboxes the image — letterboxing would throw off the percentage-
+     based pin positions relative to where the landmass actually renders */
+  .map-pin .pin-label { display: none; }
+}

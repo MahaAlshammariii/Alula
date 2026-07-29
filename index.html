@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>العلا | AlUla — وجهة سياحية تراثية</title>
+  <meta name="description" content="اكتشف العلا: حضارة عريقة، طبيعة ساحرة، وتراث حي. خطط رحلتك، استكشف المعالم عبر الخريطة التفاعلية، واستمتع بأبرز الأنشطة." />
+
+  <!-- Google Fonts: Aref Ruqaa / Amiri (classic headings), Cormorant Garamond (EN display), Tajawal (Arabic body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- =========================================================================
+       HEADER / NAVIGATION BAR
+       ========================================================================= -->
+  <header class="site-header">
+    <nav class="navbar">
+      <a class="brand" href="#hero" aria-label="AlUla">
+        <img class="brand-logo" src="assets/images/logo.png" alt="AlUla logo" />
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#hero" data-ar="الرئيسية" data-en="Home">الرئيسية</a></li>
+        <li><a href="#planner" data-ar="مخطط الرحلة" data-en="Trip Planner">مخطط الرحلة</a></li>
+        <li><a href="#map" data-ar="الخريطة التفاعلية" data-en="Interactive Map">الخريطة التفاعلية</a></li>
+        <li><a href="#activities" data-ar="الأنشطة والفعاليات" data-en="Activities &amp; Events">الأنشطة والفعاليات</a></li>
+      </ul>
+
+      <div style="display:flex; align-items:center; gap:0.8rem;">
+        <button class="lang-toggle" id="langToggle" type="button"><span data-lang-label>EN</span></button>
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- =========================================================================
+         HERO SECTION
+         ========================================================================= -->
+    <section class="hero" id="hero">
+      <div class="hero-media"></div>
+      <div class="hero-veil"></div>
+
+      <div class="hero-content">
+        <p class="hero-eyebrow" data-ar="المملكة العربية السعودية" data-en="KINGDOM OF SAUDI ARABIA">المملكة العربية السعودية</p>
+        <h1 class="hero-title">
+          <span class="hero-title-ar" data-ar="العلا" data-en="AlUla">العلا</span>
+        </h1>
+        <p class="hero-desc" data-ar="حيث تلتقي عراقة التاريخ بجمال الطبيعة الخلاّب، في واحدة من أقدم الوجهات المأهولة على وجه الأرض." data-en="Where the grandeur of history meets breathtaking natural beauty — one of the oldest inhabited destinations on Earth.">
+          حيث تلتقي عراقة التاريخ بجمال الطبيعة الخلاّب، في واحدة من أقدم الوجهات المأهولة على وجه الأرض.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#planner" data-ar="خطّط رحلتك" data-en="Plan Your Journey">خطّط رحلتك</a>
+          <a class="btn btn-ghost" href="#map" data-ar="استكشف المعالم" data-en="Explore Landmarks">استكشف المعالم</a>
+        </div>
+      </div>
+
+      <div class="hero-scroll"><span></span></div>
+    </section>
+
+    <!-- =========================================================================
+         ABOUT / STORY STRIP
+         ========================================================================= -->
+    <section class="about">
+      <div class="section-inner">
+        <p class="section-eyebrow" data-ar="اكتشف" data-en="DISCOVER">اكتشف</p>
+        <h2 class="section-title" data-ar="لماذا العلا؟" data-en="Why AlUla?">لماذا العلا؟</h2>
+        <p class="section-lead" data-ar="وجهة تجمع بين عمق التاريخ وسحر الطبيعة، لتمنحك تجربة لا تُنسى في قلب الجزيرة العربية." data-en="A destination where deep history and natural wonder combine to offer an unforgettable experience in the heart of Arabia.">
+          وجهة تجمع بين عمق التاريخ وسحر الطبيعة، لتمنحك تجربة لا تُنسى في قلب الجزيرة العربية.
+        </p>
+
+        <div class="about-grid">
+          <div class="about-card">
+            <span class="about-icon">🏛️</span>
+            <h3 data-ar="حضارة عريقة" data-en="Ancient Civilization">حضارة عريقة</h3>
+            <p data-ar="آثار تعود لآلاف السنين تروي قصص الأنباط والممالك القديمة التي ازدهرت على طريق القوافل." data-en="Millennia-old ruins telling the story of the Nabataeans and ancient kingdoms that flourished along the caravan route.">
+              آثار تعود لآلاف السنين تروي قصص الأنباط والممالك القديمة التي ازدهرت على طريق القوافل.
+            </p>
+          </div>
+          <div class="about-card">
+            <span class="about-icon">🏜️</span>
+            <h3 data-ar="طبيعة ساحرة" data-en="Striking Nature">طبيعة ساحرة</h3>
+            <p data-ar="جبال رملية شاهقة وتكوينات صخرية فريدة نحتها الزمن على مدى ملايين السنين." data-en="Towering sandstone mountains and unique rock formations carved by time over millions of years.">
+              جبال رملية شاهقة وتكوينات صخرية فريدة نحتها الزمن على مدى ملايين السنين.
+            </p>
+          </div>
+          <div class="about-card">
+            <span class="about-icon">🕌</span>
+            <h3 data-ar="تراث حي" data-en="Living Heritage">تراث حي</h3>
+            <p data-ar="من الأسواق التقليدية إلى الفعاليات المعاصرة، يلتقي الماضي بالحاضر في كل زاوية من العلا." data-en="From traditional markets to contemporary events, past and present meet in every corner of AlUla.">
+              من الأسواق التقليدية إلى الفعاليات المعاصرة، يلتقي الماضي بالحاضر في كل زاوية من العلا.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         TRIP PLANNER
+         ========================================================================= -->
+    <section class="planner" id="planner">
+      <div class="section-inner">
+        <p class="section-eyebrow" data-ar="خطط رحلتك" data-en="PLAN YOUR TRIP">خطط رحلتك</p>
+        <h2 class="section-title" data-ar="مخطط الرحلة" data-en="Trip Planner">مخطط الرحلة</h2>
+        <p class="section-lead" data-ar="حدد عدد أيام رحلتك ونوعها، وسنقترح عليك برنامجًا مناسبًا يجمع بين أبرز المعالم والأنشطة." data-en="Choose your trip length and type, and we'll suggest an itinerary combining the best landmarks and activities.">
+          حدد عدد أيام رحلتك ونوعها، وسنقترح عليك برنامجًا مناسبًا يجمع بين أبرز المعالم والأنشطة.
+        </p>
+
+        <div class="planner-box">
+          <div class="planner-step">
+            <h3 data-ar="عدد الأيام" data-en="Number of Days">عدد الأيام</h3>
+            <div class="day-picker">
+              <button class="day-btn active" type="button" data-day="1">1</button>
+              <button class="day-btn" type="button" data-day="2">2</button>
+              <button class="day-btn" type="button" data-day="3">3</button>
+              <button class="day-btn" type="button" data-day="4">4</button>
+              <button class="day-btn" type="button" data-day="5">5</button>
+            </div>
+          </div>
+
+          <div class="planner-step">
+            <h3 data-ar="نوع الرحلة" data-en="Trip Type">نوع الرحلة</h3>
+            <div class="type-picker">
+              <button class="type-btn active" type="button" data-type="family" data-ar="عائلية" data-en="Family">عائلية</button>
+              <button class="type-btn" type="button" data-type="friends" data-ar="مع الأصدقاء" data-en="With Friends">مع الأصدقاء</button>
+              <button class="type-btn" type="button" data-type="adventure" data-ar="مغامرة" data-en="Adventure">مغامرة</button>
+            </div>
+          </div>
+
+          <button class="btn btn-primary btn-generate" id="generateBtn" type="button" data-ar="أنشئ برنامج الرحلة" data-en="Generate Itinerary">أنشئ برنامج الرحلة</button>
+
+          <div class="itinerary" id="itineraryResult"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         INTERACTIVE MAP
+         ========================================================================= -->
+    <section class="map-section" id="map">
+      <div class="section-inner">
+        <p class="section-eyebrow" data-ar="استكشف" data-en="EXPLORE">استكشف</p>
+        <h2 class="section-title" data-ar="الخريطة التفاعلية" data-en="Interactive Map">الخريطة التفاعلية</h2>
+        <p class="section-lead" data-ar="انقر على أي معلم من معالم العلا الخمسة لمعرفة المزيد عنه." data-en="Click on any of AlUla's five landmarks to learn more.">
+          انقر على أي معلم من معالم العلا الخمسة لمعرفة المزيد عنه.
+        </p>
+
+        <div class="map-frame">
+          <div class="map-canvas" id="mapCanvas"></div>
+          <div class="map-zoom-controls">
+            <button class="map-zoom-btn" id="zoomInBtn" type="button" aria-label="Zoom in">+</button>
+            <button class="map-zoom-btn" id="zoomOutBtn" type="button" aria-label="Zoom out">−</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         ACTIVITIES & EVENTS
+         ========================================================================= -->
+    <section class="activities" id="activities">
+      <div class="section-inner">
+        <p class="section-eyebrow" data-ar="عِش التجربة" data-en="EXPERIENCE">عِش التجربة</p>
+        <h2 class="section-title" data-ar="الأنشطة والفعاليات" data-en="Activities &amp; Events">الأنشطة والفعاليات</h2>
+        <p class="section-lead" data-ar="من مغامرات الصحراء إلى أمسيات النجوم، اكتشف أفضل الأنشطة التي تقدمها العلا." data-en="From desert adventures to starlit evenings, discover the best experiences AlUla has to offer.">
+          من مغامرات الصحراء إلى أمسيات النجوم، اكتشف أفضل الأنشطة التي تقدمها العلا.
+        </p>
+
+        <div class="activities-grid" id="activitiesGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================================
+       LANDMARK MODAL / POPUP CARD
+       ========================================================================= -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal-card">
+      <button class="modal-close" id="modalClose" type="button" aria-label="Close">&times;</button>
+      <div class="modal-media" id="modalMedia"></div>
+      <div class="modal-body">
+        <span class="modal-tag" id="modalTag"></span>
+        <h3 id="modalTitle"></h3>
+        <p id="modalDesc"></p>
+        <p class="modal-fact" id="modalFact"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       FOOTER
+       ========================================================================= -->
+  <footer class="site-footer">
+    <div class="section-inner footer-inner">
+      <div class="footer-brand">
+        <span class="brand-name" data-ar="العلا" data-en="AlUla">العلا</span>
+        <p data-ar="وجهة سياحية تراثية تجمع بين عبق التاريخ وجمال الطبيعة في قلب المملكة العربية السعودية." data-en="A heritage tourism destination blending timeless history with natural beauty in the heart of Saudi Arabia.">
+          وجهة سياحية تراثية تجمع بين عبق التاريخ وجمال الطبيعة في قلب المملكة العربية السعودية.
+        </p>
+      </div>
+
+      <div class="footer-academy">
+        <img class="academy-logo" src="assets/images/sdaia-academy-logo.png" alt="SDAIA Academy" />
+        <p class="academy-caption" data-ar="هندسة الأوامر والاستخدام المسؤول للذكاء الاصطناعي" data-en="Prompt Engineering and Responsible Use of AI">
+          هندسة الأوامر والاستخدام المسؤول للذكاء الاصطناعي
+        </p>
+        <p class="footer-copy" data-ar="© 2026 العلا. جميع الحقوق محفوظة." data-en="© 2026 AlUla. All rights reserved.">© 2026 العلا. جميع الحقوق محفوظة.</p>
+      </div>
+
+      <div class="footer-social">
+        <a class="social-icon" href="https://www.linkedin.com/in/maha-alshammari-935447348" target="_blank" rel="noopener noreferrer" aria-label="Maha Alshammari — LinkedIn">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.11 20.45H3.56V9h3.55v11.45z"/></svg>
+        </a>
+        <a class="social-icon" href="https://www.linkedin.com/in/lina-alsarhan-2a18a8369" target="_blank" rel="noopener noreferrer" aria-label="Lina Alsarhan — LinkedIn">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.11 20.45H3.56V9h3.55v11.45z"/></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
