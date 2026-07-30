@@ -160,6 +160,8 @@ ul { list-style: none; }
 }
 .brand-name {
   font-family: var(--font-ar-display);
+  font-weight: 700;
+  letter-spacing: normal;
   font-size: 1.4rem;
   color: var(--ink-900);
   display: flex;
@@ -269,6 +271,7 @@ ul { list-style: none; }
   font-family: var(--font-ar-display);
   font-size: clamp(3.5rem, 11vw, 7.5rem);
   font-weight: 700;
+  letter-spacing: normal;
   text-shadow: 0 8px 40px rgba(0,0,0,0.35);
   background: linear-gradient(180deg, #fff 10%, var(--sand-200) 100%);
   -webkit-background-clip: text;
@@ -697,7 +700,13 @@ ul { list-style: none; }
   line-height: 1.6;
 }
 
-.footer-social { display: flex; gap: 0.6rem; }
+.footer-social { display: flex; flex-direction: column; align-items: center; gap: 0.6rem; }
+.footer-social-label {
+  font-size: 0.8rem;
+  color: var(--sand-200);
+  text-align: center;
+}
+.footer-social-icons { display: flex; gap: 0.6rem; }
 .social-icon {
   width: 38px; height: 38px;
   border-radius: 50%;
@@ -764,7 +773,7 @@ ul { list-style: none; }
   .footer-inner { grid-template-columns: 1fr; justify-items: center; text-align: center; }
   .footer-brand, .footer-social { justify-self: center; }
   .footer-brand p { margin-inline: auto; }
-  .footer-social { justify-content: center; }
+  .footer-social { align-items: center; }
 
   /* keep the 3:2 ratio (matches alula-map.jpg exactly) so "contain" never
      letterboxes the image — letterboxing would throw off the percentage-
